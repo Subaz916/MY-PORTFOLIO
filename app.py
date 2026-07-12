@@ -10,7 +10,9 @@ from werkzeug.utils import secure_filename
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__,
+            static_folder=os.path.join(os.path.dirname(__file__), "static"),
+            static_url_path="/static")
 app.secret_key = os.environ.get("SECRET_KEY", "super-secret-key-subhan734")
 
 # ─── Config ────────────────────────────────────────────────────────────────────
