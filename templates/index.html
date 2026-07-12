@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subhan | AI Software Engineer</title>
+    <meta name="description" content="Portfolio of Subhan - AI Software Engineer, Full Stack Developer, and Problem Solver.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- EmailJS SDK (real email sending, free) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader clay-element">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="scroll-bar"></div>
+    </div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Header / Navigation -->
+    <header id="header">
+        <nav class="container nav-bar clay-nav">
+            <a href="#" class="logo">
+                <span class="logo-text">S<span class="accent-text">.</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero section">
+            <div class="container hero-container">
+                <div class="hero-content reveal">
+                    <div class="clay-pill greeting">Welcome to my universe</div>
+                    <h1 class="hero-title">Hi, I'm <span class="primary-text">Subhan</span></h1>
+                    <h2 class="hero-subtitle">
+                        <span class="typed-text"></span><span class="cursor">&nbsp;</span>
+                    </h2>
+                    <p class="hero-desc">
+                        I build modern web applications, AI-powered software, scalable backend systems, and cloud solutions with clean, efficient code.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="clay-btn btn-primary">View Projects</a>
+                        <a href="#contact" class="clay-btn btn-secondary">Contact Me</a>
+                        <a href="#" class="clay-btn btn-outline" download>Download Resume</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper reveal">
+                    <div class="clay-img-frame floating-animation">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgV2vhUVC5J67-PnxhTJsW0Y42hnEGH5wKyqNa6Vf7J6MDntx_vsIYjb2iPltw_EHtaahVPujPFAOLvOYHDbaaQvxRbAu4soj84nSZ73RG_NpsWKkIBkOglgyJ1AR787jhVcYWY87Oc8MtLOElethxRSBv1b1RSemDrSeyBceZNRSIDA5spbFWNG0vHnJHN/s320/WhatsApp%20Image%202026-07-09%20at%202.05.54%20PM.jpeg" alt="Subhan" class="hero-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">About Me</h2>
+                </div>
+                <div class="about-container">
+                    <div class="about-image-wrapper reveal" id="tilt-card">
+                        <!-- High quality random professional image inside clay wrapper -->
+                        <div class="clay-img-frame">
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgaWGG4UyLZykb61Yqj6Hc0hftFCm0LMN3T30x64787oyUAtr0Jyz-mXAkPXwXbtaiQIemCfQEtkg9Gg15b_5-qMORzblsKPMzm0tSqI7in_STk3lOXlvNj-C1gC3lD6BNRtySGrHfT-GJU68qq3Tl-qa5Hj91rLWqd4UNkKlFIG3pmcT7csUOL3SPo3mtC/s320/WhatsApp%20Image%202026-07-09%20at%202.05.53%20PM.jpeg" alt="Subhan Profile" class="about-img">
+                        </div>
+                    </div>
+                    <div class="about-text-content reveal clay-card">
+                        <p class="about-text">
+                            I am a passionate AI Software Engineer and Full Stack Developer. I specialize in building intelligent applications and bridging the gap between complex engineering and beautiful, intuitive user experiences.
+                        </p>
+                        <p class="about-text">
+                            My core expertise includes:
+                        </p>
+                        <ul class="about-list">
+                            <li><div class="clay-icon-small"><i class="fa-solid fa-robot"></i></div> AI Software Engineering</li>
+                            <li><div class="clay-icon-small"><i class="fa-solid fa-layer-group"></i></div> Full Stack Development</li>
+                            <li><div class="clay-icon-small"><i class="fa-solid fa-code"></i></div> Modern Web Development</li>
+                            <li><div class="clay-icon-small"><i class="fa-solid fa-cloud"></i></div> Cloud Deployment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">My Skills</h2>
+                </div>
+                <div class="skills-grid-small">
+                    <!-- Frontend -->
+                    <div class="skill-card clay-card reveal">
+                        <div class="skill-header">
+                            <div class="clay-icon"><i class="fa-brands fa-html5"></i></div>
+                            <h3>Frontend UI</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>HTML/CSS</span><span>95%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="95%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>JavaScript</span><span>90%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="90%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Responsive Design</span><span>95%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="95%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Backend -->
+                    <div class="skill-card clay-card reveal">
+                        <div class="skill-header">
+                            <div class="clay-icon"><i class="fa-brands fa-node-js"></i></div>
+                            <h3>Backend & APIs</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Node.js / Express</span><span>85%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>RESTful APIs</span><span>90%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="90%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Architecture</span><span>80%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="80%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Database -->
+                    <div class="skill-card clay-card reveal">
+                        <div class="skill-header">
+                            <div class="clay-icon"><i class="fa-solid fa-database"></i></div>
+                            <h3>Database & Cloud</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Supabase</span><span>90%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="90%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>PostgreSQL</span><span>85%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="85%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Vercel / Netlify</span><span>95%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="95%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- AI & Python -->
+                    <div class="skill-card clay-card reveal">
+                        <div class="skill-header">
+                            <div class="clay-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h3>AI Engineering</h3>
+                        </div>
+                        <div class="skill-bars">
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Python</span><span>92%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="92%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>Prompt Engineering</span><span>95%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="95%"></div></div>
+                            </div>
+                            <div class="skill-item">
+                                <div class="skill-info"><span>AI Automation</span><span>88%</span></div>
+                                <div class="clay-progress-bg"><div class="clay-progress-fill" data-width="88%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">My Services</h2>
+                </div>
+                <div class="services-carousel-wrapper reveal">
+                    <div class="services-carousel">
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-brain"></i></div>
+                            <h3 class="service-title">AI Development</h3>
+                            <p class="service-desc">Build AI-powered software solutions.</p>
+                        </div>
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-desktop"></i></div>
+                            <h3 class="service-title">Custom Software</h3>
+                            <p class="service-desc">Develop tailored business applications.</p>
+                        </div>
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-code"></i></div>
+                            <h3 class="service-title">Web Development</h3>
+                            <p class="service-desc">Create responsive, fast websites.</p>
+                        </div>
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-robot"></i></div>
+                            <h3 class="service-title">Automation</h3>
+                            <p class="service-desc">Automate repetitive workflows.</p>
+                        </div>
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-cloud"></i></div>
+                            <h3 class="service-title">Cloud Deployment</h3>
+                            <p class="service-desc">Deploy projects securely.</p>
+                        </div>
+                        <div class="service-card clay-card">
+                            <div class="clay-icon large"><i class="fa-solid fa-database"></i></div>
+                            <h3 class="service-title">Supabase Apps</h3>
+                            <p class="service-desc">Authentication & real-time DBs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Projects</h2>
+                </div>
+                <div class="projects-grid-small">
+                    {% for project in projects %}
+                    <div class="project-card-small clay-card reveal">
+                        <div class="clay-icon"><i class="fa-solid {{ project.icon }}"></i></div>
+                        <h3 class="project-title">{{ project.title }}</h3>
+                        <p class="project-desc">{{ project.description }}</p>
+                        <div class="project-tech">
+                            {% for t in project.tech.split(',') %}
+                            <span class="clay-tag">{{ t.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                        <div class="project-links">
+                            <a href="{{ project.github }}" target="_blank" class="clay-btn btn-icon"><i class="fa-brands fa-github"></i> GitHub</a>
+                            <a href="{{ project.live }}" target="_blank" class="clay-btn btn-icon btn-primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live</a>
+                            {% if project.download %}
+                            <a href="{{ project.download }}" target="_blank" class="clay-btn btn-icon btn-download"><i class="fa-solid fa-download"></i> Download</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Experience</h2>
+                </div>
+                <div class="experience-list">
+                    <div class="exp-item clay-card reveal">
+                        <div class="exp-item-details">
+                            <h4>AI Software Engineer</h4>
+                            <p>Building intelligent apps & optimizing models.</p>
+                        </div>
+                        <div class="clay-pill exp-date">Present</div>
+                    </div>
+                    <div class="exp-item clay-card reveal">
+                        <div class="exp-item-details">
+                            <h4>Full Stack Developer</h4>
+                            <p>Architected scalable robust web platforms.</p>
+                        </div>
+                        <div class="clay-pill exp-date">2024 - 2025</div>
+                    </div>
+                    <div class="exp-item clay-card reveal">
+                        <div class="exp-item-details">
+                            <h4>Cloud Specialist</h4>
+                            <p>Managed infrastructure & CI/CD pipelines.</p>
+                        </div>
+                        <div class="clay-pill exp-date">2023 - 2024</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <div class="achievements-grid clay-card">
+                    <div class="achievement-card reveal">
+                        <div class="counter-wrap"><span class="counter" data-target="20">0</span><span class="counter-plus">+</span></div>
+                        <p class="achievement-text">Projects Completed</p>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <div class="counter-wrap"><span class="counter" data-target="10">0</span><span class="counter-plus">+</span></div>
+                        <p class="achievement-text">Happy Clients</p>
+                    </div>
+                    <div class="achievement-card reveal">
+                        <div class="counter-wrap"><span class="counter" data-target="100">0</span><span class="counter-plus">%</span></div>
+                        <p class="achievement-text">Responsive Code</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Get In Touch</h2>
+                </div>
+                <div class="contact-wrapper">
+                    <div class="contact-info clay-card reveal">
+                        <h3>Contact Information</h3>
+                        <p>Feel free to reach out to me for any inquiries, collaborations, or just to say hi!</p>
+                        <div class="contact-methods">
+                            <a href="mailto:placeholder@email.com" class="contact-method">
+                                <div class="clay-icon-small"><i class="fa-solid fa-envelope"></i></div>
+                                <span>placeholder@email.com</span>
+                            </a>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/placeholder" target="_blank" class="clay-icon-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://linkedin.com/in/placeholder" target="_blank" class="clay-icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form-container clay-card reveal">
+                        <form id="contact-form" class="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" class="clay-input" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" class="clay-input" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" class="clay-input" required placeholder="Your message here..."></textarea>
+                            </div>
+                            <button type="submit" class="clay-btn btn-primary btn-submit">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">Subhan<span class="accent-text">.</span></span>
+                </div>
+                <p class="footer-text">Made with HTML, CSS & JavaScript</p>
+                <p class="copyright">&copy; 2026 Subhan. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="clay-icon-btn back-to-top" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Floating Hire Me Button -->
+    <button id="hire-me-btn" class="hire-me-float" aria-label="Hire Me">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Hire Me</span>
+    </button>
+
+    <!-- Hire Me Modal Overlay -->
+    <div id="hire-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box clay-card">
+            <!-- Close Button -->
+            <button class="modal-close" id="modal-close" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h2 id="modal-title" class="modal-title">Let's Work Together</h2>
+                <p class="modal-subtitle">Tell me about your project and I'll get back to you within 24 hours.</p>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="hire-form" class="hire-form">
+
+                <!-- Step 1: Name + Project Type -->
+                <div class="hire-form-row">
+                    <div class="form-group">
+                        <label for="hire-name">Your Name</label>
+                        <input type="text" id="hire-name" class="clay-input" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hire-type">Project Type</label>
+                        <select id="hire-type" class="clay-input clay-select" required>
+                            <option value="" disabled selected>Select a service...</option>
+                            <option value="AI Development">🤖 AI Development</option>
+                            <option value="Web Development">🌐 Web Development</option>
+                            <option value="Full Stack Application">⚙️ Full Stack Application</option>
+                            <option value="Automation & Bots">🔄 Automation &amp; Bots</option>
+                            <option value="Cloud Deployment">☁️ Cloud Deployment</option>
+                            <option value="Other / Custom">✨ Other / Custom</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: How to contact you? -->
+                <div class="form-group">
+                    <label>How should I contact you back?</label>
+                    <div class="contact-method-options">
+                        <label class="cmethod-chip">
+                            <input type="radio" name="contact_method" value="email" id="cm-email">
+                            <span><i class="fa-solid fa-envelope"></i> Email</span>
+                        </label>
+                        <label class="cmethod-chip">
+                            <input type="radio" name="contact_method" value="whatsapp" id="cm-whatsapp">
+                            <span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span>
+                        </label>
+                        <label class="cmethod-chip">
+                            <input type="radio" name="contact_method" value="instagram" id="cm-instagram">
+                            <span><i class="fa-brands fa-instagram"></i> Instagram</span>
+                        </label>
+                        <label class="cmethod-chip">
+                            <input type="radio" name="contact_method" value="linkedin" id="cm-linkedin">
+                            <span><i class="fa-brands fa-linkedin"></i> LinkedIn</span>
+                        </label>
+                        <label class="cmethod-chip">
+                            <input type="radio" name="contact_method" value="phone" id="cm-phone">
+                            <span><i class="fa-solid fa-phone"></i> Phone</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dynamic contact detail field (shown based on selection) -->
+                <div class="form-group" id="contact-detail-group" style="display:none;">
+                    <label id="contact-detail-label">Your Email</label>
+                    <div class="contact-detail-input-wrap">
+                        <span class="contact-detail-icon" id="contact-detail-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <input type="text" id="hire-contact-detail" class="clay-input contact-detail-input" placeholder="you@gmail.com" required>
+                    </div>
+                    <p class="contact-detail-hint" id="contact-detail-hint"></p>
+                </div>
+
+                <!-- Budget -->
+                <div class="form-group">
+                    <label>Budget Range</label>
+                    <div class="budget-options">
+                        <label class="budget-chip"><input type="radio" name="budget" value="< $500"> <span>&lt; $500</span></label>
+                        <label class="budget-chip"><input type="radio" name="budget" value="$500–1.5k"> <span>$500–1.5k</span></label>
+                        <label class="budget-chip"><input type="radio" name="budget" value="$1.5k–5k"> <span>$1.5k–5k</span></label>
+                        <label class="budget-chip"><input type="radio" name="budget" value="$5k+"> <span>$5k+</span></label>
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="hire-message">Project Description</label>
+                    <textarea id="hire-message" class="clay-input" rows="4" placeholder="Describe your project, goals, timeline..." required></textarea>
+                </div>
+
+                <button type="submit" class="clay-btn btn-primary btn-hire-submit">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Send Inquiry</span>
+                </button>
+            </form>
+
+            <!-- Success State -->
+            <div class="hire-success" id="hire-success" style="display:none;">
+                <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h3>Message Sent! 🎉</h3>
+                <p>Thanks for reaching out! I'll review your project and reply within 24 hours.</p>
+                <button class="clay-btn btn-primary" id="hire-success-close">Sounds Good!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

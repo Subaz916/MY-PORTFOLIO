@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: #080b14;
+            color: #e0e0f0;
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        /* ── Top bar ── */
+        .admin-topbar {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .admin-topbar h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logout-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(167,139,250,0.3);
+            background: rgba(167,139,250,0.08);
+            color: #a78bfa;
+            font-family: inherit;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .logout-btn:hover { background: rgba(167,139,250,0.18); }
+
+        /* ── Cards ── */
+        .admin-container { max-width: 900px; margin: 0 auto; }
+        .admin-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+        .admin-card h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #c4b5fd;
+        }
+
+        /* ── Form ── */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { margin-bottom: 0; }
+        .form-group.full { grid-column: 1 / -1; }
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        input[type="text"],
+        input[type="url"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+            color: #e0e0f0;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        textarea:focus { border-color: #a78bfa; }
+        textarea { resize: vertical; min-height: 80px; }
+
+        /* ── Input with icon ── */
+        .input-icon-wrap { position: relative; }
+        .input-icon-wrap i {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        .input-icon-wrap input { padding-left: 2.2rem; }
+
+        /* ── File Upload Drop Zone ── */
+        .upload-zone {
+            border: 2px dashed rgba(14,165,233,0.35);
+            border-radius: 12px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.25s, background 0.25s;
+            background: rgba(14,165,233,0.04);
+            position: relative;
+        }
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            border-color: #0ea5e9;
+            background: rgba(14,165,233,0.09);
+        }
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+        .upload-icon {
+            font-size: 2.2rem;
+            color: #0ea5e9;
+            margin-bottom: 0.6rem;
+        }
+        .upload-zone p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        .upload-zone p strong { color: #e0e0f0; }
+        .upload-zone .file-types {
+            margin-top: 0.4rem;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* File selected state */
+        .file-chosen {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            background: rgba(52,211,153,0.1);
+            border: 1px solid rgba(52,211,153,0.25);
+        }
+        .file-chosen.visible { display: flex; }
+        .file-chosen i { color: #34d399; font-size: 1.1rem; }
+        .file-chosen span { color: #34d399; font-size: 0.88rem; font-weight: 600; flex: 1; word-break: break-all; }
+        .file-chosen button {
+            background: none; border: none; color: #f87171;
+            cursor: pointer; font-size: 1rem; padding: 0 0.2rem;
+        }
+
+        /* Divider */
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0.9rem 0;
+            color: #475569;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: opacity 0.2s, transform 0.15s;
+            margin-top: 1.25rem;
+        }
+        .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+        .btn-primary { background: linear-gradient(135deg, #7c3aed, #3b82f6); color: #fff; }
+        .btn-danger {
+            background: rgba(239,68,68,0.15);
+            color: #f87171;
+            border: 1px solid rgba(239,68,68,0.3);
+            padding: 0.45rem 0.9rem;
+            font-size: 0.82rem;
+            margin-top: 0;
+        }
+
+        /* ── Table ── */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748b;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+        tr:last-child td { border-bottom: none; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .badge-live  { background: rgba(96,165,250,0.12);  color: #60a5fa; }
+        .badge-dl    { background: rgba(14,165,233,0.13);  color: #38bdf8; }
+        .badge-local { background: rgba(52,211,153,0.12);  color: #34d399; }
+        .badge-none  { background: rgba(100,116,139,0.1);  color: #64748b; }
+
+        /* ── Upload progress bar ── */
+        .upload-progress {
+            display: none;
+            margin-top: 0.75rem;
+        }
+        .upload-progress.visible { display: block; }
+        .upload-progress-bar-bg {
+            height: 6px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .upload-progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        .upload-progress-label {
+            font-size: 0.78rem;
+            color: #0ea5e9;
+            margin-top: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-topbar">
+        <h1><i class="fa-solid fa-shield-halved"></i> Admin Panel</h1>
+        <a href="/admin/logout" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+
+    <div class="admin-container">
+
+        <!-- ── Add Project Card ── -->
+        <div class="admin-card">
+            <h2><i class="fa-solid fa-circle-plus"></i> Add New Project</h2>
+
+            <!-- multipart/form-data is REQUIRED for file upload -->
+            <form action="/api/project" method="POST" enctype="multipart/form-data" id="add-project-form">
+                <div class="form-grid">
+
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" name="title" required placeholder="e.g. AI Assistant">
+                    </div>
+
+                    <!-- Icon -->
+                    <div class="form-group">
+                        <label>Icon (FontAwesome class)</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-icons"></i>
+                            <input type="text" name="icon" value="fa-globe" placeholder="fa-globe">
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group full">
+                        <label>Description</label>
+                        <textarea name="description" required placeholder="Short project description..."></textarea>
+                    </div>
+
+                    <!-- Tech Stack -->
+                    <div class="form-group full">
+                        <label>Tech Stack (comma-separated)</label>
+                        <input type="text" name="tech" placeholder="Python, React, Supabase">
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-brands fa-github"></i>
+                            <input type="url" name="github" placeholder="https://github.com/...">
+                        </div>
+                    </div>
+
+                    <!-- Live URL -->
+                    <div class="form-group">
+                        <label>Live / Demo URL</label>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <input type="url" name="live" placeholder="https://myapp.vercel.app">
+                        </div>
+                    </div>
+
+                    <!-- ── Download File Upload ── -->
+                    <div class="form-group full">
+                        <label><i class="fa-solid fa-download"></i> Download File — Upload directly (EXE, ZIP, PDF…)</label>
+
+                        <!-- Drop zone -->
+                        <div class="upload-zone" id="upload-zone">
+                            <input type="file" name="download_file" id="download_file"
+                                   accept=".exe,.zip,.rar,.7z,.tar,.gz,.pdf,.apk,.msi,.dmg,.deb,.pkg,.jar">
+                            <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                            <p><strong>Click to browse</strong> or drag &amp; drop your file here</p>
+                            <p class="file-types">EXE · ZIP · RAR · 7Z · PDF · APK · MSI · DMG · JAR &nbsp;|&nbsp; Max 200 MB</p>
+                        </div>
+
+                        <!-- Chosen file indicator -->
+                        <div class="file-chosen" id="file-chosen">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span id="file-chosen-name"></span>
+                            <button type="button" id="clear-file" title="Remove file"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+
+                        <!-- Upload progress (shown on submit) -->
+                        <div class="upload-progress" id="upload-progress">
+                            <div class="upload-progress-bar-bg">
+                                <div class="upload-progress-bar-fill" id="progress-fill"></div>
+                            </div>
+                            <div class="upload-progress-label">Uploading… please wait</div>
+                        </div>
+
+                        <!-- OR: External URL -->
+                        <div class="or-divider">or paste an external link</div>
+                        <div class="input-icon-wrap">
+                            <i class="fa-solid fa-link"></i>
+                            <input type="url" name="download_url" id="download_url"
+                                   placeholder="https://example.com/tool.exe  (leave blank if uploading above)">
+                        </div>
+                    </div>
+
+                </div><!-- /form-grid -->
+
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    <i class="fa-solid fa-plus"></i> Add Project
+                </button>
+            </form>
+        </div>
+
+        <!-- ── Manage Projects Card ── -->
+        <div class="admin-card">
+            <h2><i class="fa-solid fa-table-list"></i> Manage Projects</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Tech</th>
+                            <th>Live</th>
+                            <th>Download</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for project in projects %}
+                        <tr>
+                            <td><strong>{{ project.title }}</strong></td>
+                            <td><span style="color:#94a3b8; font-size:0.85rem;">{{ project.tech }}</span></td>
+                            <td>
+                                {% if project.live %}
+                                <a href="{{ project.live }}" target="_blank" class="badge badge-live">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                                </a>
+                                {% else %}
+                                <span class="badge badge-none">—</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if project.download %}
+                                    {% if project.download.startswith('/download/') %}
+                                    <!-- Locally uploaded file -->
+                                    <a href="{{ project.download }}" class="badge badge-local">
+                                        <i class="fa-solid fa-server"></i> Hosted File
+                                    </a>
+                                    {% else %}
+                                    <!-- External link -->
+                                    <a href="{{ project.download }}" target="_blank" class="badge badge-dl">
+                                        <i class="fa-solid fa-link"></i> External
+                                    </a>
+                                    {% endif %}
+                                {% else %}
+                                <span class="badge badge-none">None</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <form action="/api/project/delete/{{ project.id }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger"
+                                        onclick="return confirm('Delete \'{{ project.title }}\'?')">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div><!-- /admin-container -->
+
+    <script>
+    // ── Drop zone: drag-over styling ──────────────────────────────────────────
+    const zone      = document.getElementById('upload-zone');
+    const fileInput = document.getElementById('download_file');
+    const chosen    = document.getElementById('file-chosen');
+    const chosenName= document.getElementById('file-chosen-name');
+    const clearBtn  = document.getElementById('clear-file');
+    const urlInput  = document.getElementById('download_url');
+    const form      = document.getElementById('add-project-form');
+    const progress  = document.getElementById('upload-progress');
+    const fill      = document.getElementById('progress-fill');
+    const submitBtn = document.getElementById('submit-btn');
+
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+    zone.addEventListener('drop', e => {
+        e.preventDefault();
+        zone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            showChosen(e.dataTransfer.files[0].name);
+        }
+    });
+
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length) {
+            showChosen(fileInput.files[0].name);
+        }
+    });
+
+    clearBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        chosen.classList.remove('visible');
+        chosenName.textContent = '';
+    });
+
+    function showChosen(name) {
+        chosenName.textContent = name;
+        chosen.classList.add('visible');
+        // Clear the external URL if a file is chosen
+        urlInput.value = '';
+    }
+
+    // ── Upload progress simulation on submit ──────────────────────────────────
+    form.addEventListener('submit', () => {
+        if (fileInput.files.length) {
+            progress.classList.add('visible');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Uploading…';
+
+            // Simulate fill (real progress needs XMLHttpRequest; this gives feedback)
+            let pct = 0;
+            const interval = setInterval(() => {
+                pct = Math.min(pct + Math.random() * 18, 90);
+                fill.style.width = pct + '%';
+            }, 300);
+
+            // Clean up interval after a long timeout (form navigates away anyway)
+            setTimeout(() => clearInterval(interval), 30000);
+        }
+    });
+    </script>
+</body>
+</html>
