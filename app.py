@@ -150,7 +150,12 @@ def add_project():
 
     supabase = get_supabase()
     if not supabase:
-        return jsonify({"error": "Supabase not configured"}), 500
+        return jsonify({
+            "error": "Supabase not configured",
+            "url_set": bool(SUPABASE_URL),
+            "key_set": bool(SUPABASE_KEY),
+            "hint": "Set SUPABASE_URL & SUPABASE_KEY in Vercel env vars, then redeploy."
+        }), 500
 
     # ── Handle file upload ──────────────────────────────────────────────────
     download_value = ""
@@ -210,7 +215,11 @@ def delete_project(project_id):
 
     supabase = get_supabase()
     if not supabase:
-        return jsonify({"error": "Supabase not configured"}), 500
+        return jsonify({
+            "error": "Supabase not configured",
+            "url_set": bool(SUPABASE_URL),
+            "key_set": bool(SUPABASE_KEY)
+        }), 500
 
     # Optionally delete the uploaded file if it's a local one
     try:
@@ -234,6 +243,17 @@ def delete_project(project_id):
 def admin_logout():
     session.pop("admin_authenticated", None)
     return redirect(url_for('index'))
+
+
+# ─── Debug route ─────────────────────────────────────────────────────────────
+@app.route('/api/debug')
+def debug():
+    return jsonify({
+        "supabase_url_set": bool(SUPABASE_URL),
+        "supabase_key_set": bool(SUPABASE_KEY),
+        "on_vercel": ON_VERCEL,
+        "url_prefix": SUPABASE_URL[:20] + "..." if SUPABASE_URL else None
+    })
 
 
 # ─── Custom error pages ────────────────────────────────────────────────────────
