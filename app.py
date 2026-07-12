@@ -1,5 +1,7 @@
 import os
+import sys
 import uuid
+import tempfile
 from flask import (Flask, render_template, request, jsonify,
                    redirect, url_for, abort, session, send_from_directory)
 from supabase import create_client, Client
@@ -17,9 +19,14 @@ SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "")
 
 ADMIN_PASSWORD = "subhan734"
 
-# Folder where uploaded files are stored
-UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "static", "uploads")
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)   # create on first run
+# Use /tmp/uploads on Vercel (read-only fs elsewhere); static/uploads locally
+ON_VERCEL = os.environ.get("VERCEL") == "1"
+if ON_VERCEL:
+    UPLOAD_FOLDER = os.path.join(tempfile.gettempdir(), "uploads")
+else:
+    UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), "static", "uploads")
+
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # Allowed file extensions for download files
 ALLOWED_EXTENSIONS = {
@@ -236,6 +243,11 @@ def forbidden(e):
 @app.errorhandler(404)
 def not_found(e):
     return render_template('404.html'), 404
+
+
+# ─── Vercel serverless handler ─────────────────────────────────────────────────
+# Vercel's Python runtime imports 'app' as the WSGI callable.
+# The Flask 'app' above is already that. Nothing else needed.
 
 
 if __name__ == '__main__':
